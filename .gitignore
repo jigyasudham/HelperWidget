@@ -1,0 +1,10 @@
+# Project Root Gitignore
+backend/node_modules/
+frontend/node_modules/
+.env
+*.md
+!README.md
+planning/
+plans/
+tmp/
+C:/Users/hites/.gemini/tmp/

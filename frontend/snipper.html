@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: rgba(0, 0, 0, 0.3);
+      cursor: crosshair;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    #selection {
+      position: absolute;
+      border: 2px solid #007acc;
+      background: rgba(0, 122, 204, 0.1);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="selection"></div>
+
+  <script>
+    let startX, startY, isDragging = false;
+    const selection = document.getElementById('selection');
+
+    window.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      selection.style.display = 'block';
+      selection.style.left = startX + 'px';
+      selection.style.top = startY + 'px';
+      selection.style.width = '0px';
+      selection.style.height = '0px';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const currentX = e.clientX;
+      const currentY = e.clientY;
+      
+      const width = Math.abs(currentX - startX);
+      const height = Math.abs(currentY - startY);
+      const left = Math.min(currentX, startX);
+      const top = Math.min(currentY, startY);
+
+      selection.style.width = width + 'px';
+      selection.style.height = height + 'px';
+      selection.style.left = left + 'px';
+      selection.style.top = top + 'px';
+    });
+
+    window.addEventListener('mouseup', async (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      
+      const rect = selection.getBoundingClientRect();
+      if (rect.width < 5 || rect.height < 5) {
+        window.electronAPI.cancelSnipping();
+        return;
+      }
+
+      // Hide selection for capture
+      selection.style.display = 'none';
+      
+      const buffer = await window.electronAPI.captureScreen({
+        x: rect.left,
+        y: rect.top,
+        width: rect.width,
+        height: rect.height
+      });
+
+      // Save to backend
+      const blob = new Blob([buffer], { type: 'image/png' });
+      const formData = new FormData();
+      formData.append('file', blob, 'screenshot.png');
+      formData.append('text', 'Screenshot Capture');
+      
+      const result = await window.electronAPI.capture(formData);
+      console.log('Screenshot saved:', result);
+      
+      window.electronAPI.cancelSnipping();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        window.electronAPI.cancelSnipping();
+      }
+    });
+  </script>
+</body>
+</html>

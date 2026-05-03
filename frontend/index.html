@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Helper Widget</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: rgba(30, 30, 30, 0.95);
+      color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #444;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .header {
+      padding: 10px;
+      background: #252525;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      -webkit-app-region: drag;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 14px;
+      color: #aaa;
+    }
+    .close-btn {
+      -webkit-app-region: no-drag;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 18px;
+    }
+    .close-btn:hover {
+      color: #ff5f56;
+    }
+    .content {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    textarea {
+      background: #333;
+      border: 1px solid #444;
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      resize: none;
+      flex-grow: 1;
+      font-size: 13px;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #0078d4;
+    }
+    .file-input-container {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .file-input-container label {
+      font-size: 12px;
+      color: #888;
+    }
+    input[type="file"] {
+      font-size: 12px;
+    }
+    .capture-btn {
+      background: #0078d4;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .capture-btn:hover {
+      background: #0086f0;
+    }
+    .capture-btn:disabled {
+      background: #444;
+      cursor: not-allowed;
+    }
+    #status {
+      font-size: 12px;
+      text-align: center;
+      min-height: 18px;
+    }
+    .success { color: #4caf50; }
+    .error { color: #f44336; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Helper Widget</h1>
+    <button class="close-btn" id="close-btn">&times;</button>
+  </div>
+  <div class="content">
+    <textarea id="text-input" placeholder="Paste text here to summarize and capture..."></textarea>
+    <div class="file-input-container">
+      <label for="file-input">Attach a file (optional):</label>
+      <input type="file" id="file-input">
+    </div>
+    <button class="capture-btn" id="capture-btn">Capture to Airtable</button>
+    <div id="status"></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

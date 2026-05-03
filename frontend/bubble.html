@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: transparent;
+      -webkit-app-region: drag;
+    }
+    .bubble {
+      width: 60px;
+      height: 60px;
+      background: rgba(40, 40, 40, 0.9);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      -webkit-app-region: no-drag;
+    }
+    .bubble.active {
+      width: 200px;
+      height: 200px;
+      border-radius: 20px;
+      background: rgba(30, 30, 30, 0.95);
+      cursor: default;
+    }
+    .menu-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .bubble.active .menu-grid {
+      display: grid;
+    }
+    .bubble.active .main-icon {
+      display: none;
+    }
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: white;
+      font-size: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .menu-item:hover {
+      opacity: 0.7;
+    }
+    .menu-item i {
+      font-size: 20px;
+      background: #444;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+    }
+    .main-icon {
+      color: white;
+      font-size: 24px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bubble" id="bubble">
+    <div class="main-icon">H</div>
+    <div class="menu-grid">
+      <div class="menu-item" onclick="openDashboard()">
+        <i>D</i>
+        <span>Dashboard</span>
+      </div>
+      <div class="menu-item" onclick="startSnipping()">
+        <i>S</i>
+        <span>Capture</span>
+      </div>
+      <div class="menu-item" onclick="recordNote()">
+        <i>R</i>
+        <span>Record</span>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event)">
+        <i>X</i>
+        <span>Close</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bubble = document.getElementById('bubble');
+    let isMenuOpen = false;
+
+    bubble.addEventListener('click', (e) => {
+      if (!isMenuOpen) {
+        toggleMenu(e);
+      }
+    });
+
+    function toggleMenu(e) {
+      e.stopPropagation();
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        window.electronAPI.resizeBubble(210, 210);
+        bubble.classList.add('active');
+      } else {
+        bubble.classList.remove('active');
+        setTimeout(() => {
+          if (!isMenuOpen) window.electronAPI.resizeBubble(70, 70);
+        }, 300);
+      }
+    }
+
+    function openDashboard() {
+      window.electronAPI.openDashboard();
+      isMenuOpen = false;
+      bubble.classList.remove('active');
+      window.electronAPI.resizeBubble(70, 70);
+    }
+
+    function startSnipping() {
+      window.electronAPI.startSnipping();
+      isMenuOpen = false;
+      bubble.classList.remove('active');
+      window.electronAPI.resizeBubble(70, 70);
+    }
+
+    function recordNote() {
+      alert('Recording started (Logic TBD)');
+      bubble.classList.remove('active');
+      isMenuOpen = false;
+    }
+  </script>
+</body>
+</html>

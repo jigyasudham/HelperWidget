@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Helper Hub - Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #1e1e1e;
+      color: white;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 200px;
+      background: #252526;
+      border-right: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 0;
+    }
+    .nav-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      color: #aaa;
+      transition: background 0.2s, color 0.2s;
+      font-size: 14px;
+    }
+    .nav-item:hover {
+      background: #2a2d2e;
+      color: white;
+    }
+    .nav-item.active {
+      background: #37373d;
+      color: white;
+      border-left: 3px solid #007acc;
+    }
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      background: #1e1e1e;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .user-tag {
+      font-size: 12px;
+      color: #888;
+      background: #2d2d2d;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .module-container {
+      flex-grow: 1;
+      display: none; /* Controlled by JS */
+    }
+    .module-container.active {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Kanban Board Styles */
+    .kanban {
+      display: flex;
+      gap: 20px;
+      height: 100%;
+    }
+    .column {
+      flex: 1;
+      background: #252526;
+      border-radius: 8px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .column h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #aaa;
+      text-transform: uppercase;
+    }
+    .card {
+      background: #333;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      border-left: 3px solid #007acc;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="nav-item active" data-module="notes">Notes</div>
+    <div class="nav-item" data-module="kanban">Board</div>
+    <div class="nav-item" data-module="screenshots">Screenshots</div>
+    <div class="nav-item" data-module="shortcuts">App Shortcuts</div>
+  </div>
+  <div class="main-content">
+    <div class="header">
+      <h1 id="module-title">Notes</h1>
+      <span class="user-tag" id="username-display">User: Loading...</span>
+    </div>
+
+    <!-- Notes Module -->
+    <div id="notes-module" class="module-container active">
+      <textarea id="note-input" style="background:#2d2d2d; border:1px solid #444; color:white; padding:15px; border-radius:8px; flex-grow:1; resize:none;" placeholder="Write a note..."></textarea>
+      <button style="margin-top:15px; padding:10px; background:#007acc; border:none; color:white; border-radius:4px; cursor:pointer;">Save Note</button>
+    </div>
+
+    <!-- Kanban Module -->
+    <div id="kanban-module" class="module-container">
+      <div class="kanban">
+        <div class="column" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+          <h3>To Do</h3>
+          <div class="card" draggable="true" ondragstart="drag(event)" id="card1">Implement Screenshot Tool</div>
+        </div>
+        <div class="column" id="doing" ondrop="drop(event)" ondragover="allowDrop(event)">
+          <h3>In Progress</h3>
+          <div class="card" draggable="true" ondragstart="drag(event)" id="card2">UI Redesign</div>
+        </div>
+        <div class="column" id="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+          <h3>Done</h3>
+          <div class="card" draggable="true" ondragstart="drag(event)" id="card3">Multi-window Backend</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshots Module -->
+    <div id="screenshots-module" class="module-container">
+      <p>Click the bubble to trigger a quick screenshot.</p>
+    </div>
+
+    <!-- Shortcuts Module -->
+    <div id="shortcuts-module" class="module-container">
+      <h3>Quick Launch</h3>
+      <div style="display:flex; gap:10px; margin-bottom:20px;">
+        <input type="text" id="app-path" placeholder="C:\Path\To\App.exe" style="flex-grow:1; background:#2d2d2d; border:1px solid #444; color:white; padding:8px; border-radius:4px;">
+        <button onclick="addShortcut()" style="padding:8px 15px; background:#007acc; border:none; color:white; border-radius:4px; cursor:pointer;">Add</button>
+      </div>
+      <div id="shortcuts-list" style="display:flex; flex-direction:column; gap:10px;">
+        <!-- Shortcuts appear here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard-renderer.js"></script>
+</body>
+</html>
